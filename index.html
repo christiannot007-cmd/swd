@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>WaveShield Panel (UI Remake • 11 Pages)</title>
+  <style>
+    :root{
+      --bg0:#05070f;--bg1:#070b16;--bg2:#060a14;
+      --panel:#0b1223;--panel2:#0a1020;--card:#0b1326;
+      --line:rgba(70,150,255,.22);--line2:rgba(255,255,255,.07);
+      --text:#e9f0ff;--muted:#8ea3c7;--muted2:#6f86aa;
+      --blue:#2da6ff;--cyan:#20d3ff;--purple:#8b5cf6;
+      --green:#22c55e;--amber:#f59e0b;--red:#ff3b5c;
+      --shadow:0 16px 48px rgba(0,0,0,.55);
+      --radius:14px;--radius2:18px;
+      --font:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:var(--font);color:var(--text);
+      background:
+        radial-gradient(1200px 720px at 70% -10%,rgba(32,211,255,.10),transparent 55%),
+        radial-gradient(900px 520px at 20% 0%,rgba(45,166,255,.12),transparent 55%),
+        radial-gradient(1100px 650px at 90% 40%,rgba(139,92,246,.10),transparent 60%),
+        linear-gradient(180deg,var(--bg0),var(--bg1) 40%,var(--bg2));
+    }
+    .app{display:grid;grid-template-columns:300px 1fr;min-height:100%}
+    .sidebar{position:sticky;top:0;height:100vh;padding:16px 14px 14px;border-right:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(7,11,22,.94),rgba(6,10,18,.85));overflow:auto}
+    .brand{display:flex;gap:12px;align-items:center;padding:12px;border-radius:var(--radius2);border:1px solid rgba(45,166,255,.20);background:linear-gradient(180deg,rgba(13,25,45,.75),rgba(9,16,32,.55));box-shadow:var(--shadow)}
+    .brandIcon{width:40px;height:40px;border-radius:14px;background:radial-gradient(circle at 35% 30%,rgba(32,211,255,.9),rgba(45,166,255,.75) 45%,rgba(139,92,246,.55));display:grid;place-items:center;font-weight:900}
+    .brandTitle{font-weight:900;font-size:14px;line-height:1.1}
+    .brandSub{font-size:12px;color:var(--muted);margin-top:2px}
+    .sideSectionTitle{margin:16px 10px 8px;font-size:12px;letter-spacing:.08em;color:var(--muted2);text-transform:uppercase}
+    .nav{display:flex;flex-direction:column;gap:6px}
+    .nav button{width:100%;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--text);transition:.12s ease}
+    .nav button:hover{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
+    .nav button.active{background:rgba(45,166,255,.12);border-color:rgba(45,166,255,.35)}
+    .nav .left{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px}
+    .ico{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--muted);flex:0 0 auto}
+    .beta{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid rgba(45,166,255,.25);background:rgba(45,166,255,.08);color:#bfe3ff;font-weight:800}
+    .badge{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:var(--muted);white-space:nowrap}
+    .badge.red{border-color:rgba(255,59,92,.3);background:rgba(255,59,92,.1);color:#ffd0d9}
+    .badge.green{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.1);color:#c9f8d7}
+    .badge.amber{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.1);color:#ffe6b5}
+    .serverBlock{border-radius:var(--radius2);border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);padding:10px;margin-top:10px}
+    .serverRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px;border-radius:12px;cursor:pointer}
+    .serverRow:hover{background:rgba(255,255,255,.03)}
+    .serverName{font-weight:900;font-size:13px;display:flex;align-items:center;gap:10px}
+    .caret{opacity:.8;color:var(--muted);font-weight:900}
+    .dot{width:10px;height:10px;border-radius:999px;background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.14)}
+    .supportBlock{margin-top:14px;border-radius:var(--radius2);border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);padding:10px}
+    .supportLink{display:flex;align-items:center;justify-content:space-between;padding:10px 10px;border-radius:12px;cursor:pointer}
+    .supportLink:hover{background:rgba(255,255,255,.03)}
+    .userFooter{margin-top:10px;border-radius:var(--radius2);border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .userBadge{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+    .discord{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.25)}
+    .main{padding:18px 18px 40px;min-width:0}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 12px}
+    .crumbs{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:800;font-size:13px}
+    .crumbPill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);color:var(--text);font-weight:900}
+    .topRight{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);color:var(--muted);font-size:12px;font-weight:900;white-space:nowrap}
+    .chip.green{border-color:rgba(34,197,94,.28);background:rgba(34,197,94,.12);color:#c9f8d7}
+    .chip.blue{border-color:rgba(45,166,255,.28);background:rgba(45,166,255,.10);color:#cfeaff}
+    .chip.orange{border-color:rgba(245,158,11,.28);background:rgba(245,158,11,.12);color:#ffe6b5}
+    .seg{display:flex;align-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);overflow:hidden}
+    .seg button{cursor:pointer;border:none;background:transparent;color:var(--muted);font-weight:900;font-size:12px;padding:8px 10px}
+    .seg button.active{background:rgba(45,166,255,.12);color:var(--text)}
+    .banner{height:120px;border-radius:var(--radius2);border:1px solid rgba(45,166,255,.18);background:radial-gradient(800px 220px at 50% 0%,rgba(45,166,255,.18),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:var(--shadow);overflow:hidden;position:relative;margin-bottom:14px}
+    .banner:after{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 60% 30%,rgba(32,211,255,.20),transparent 60%),radial-gradient(520px 240px at 45% 10%,rgba(139,92,246,.12),transparent 60%);mix-blend-mode:screen;opacity:.85}
+    .banner .art{position:absolute;inset:-40px -40px -40px -40px;background:radial-gradient(circle at 65% 35%,rgba(255,255,255,.12),transparent 55%),radial-gradient(circle at 55% 30%,rgba(32,211,255,.18),transparent 55%),radial-gradient(circle at 75% 20%,rgba(45,166,255,.14),transparent 55%);filter:blur(1px);opacity:.8}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;min-width:0}
+    .card{border-radius:var(--radius2);border:1px solid rgba(45,166,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:var(--shadow);padding:14px;min-width:0}
+    .cardHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .cardTitle{display:flex;align-items:center;gap:10px;font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bfe3ff;opacity:.95}
+    .cardTitle .miniIco{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(45,166,255,.10);border:1px solid rgba(45,166,255,.22);color:#cfeaff;font-size:12px}
+    .valueRow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+    .bigValue{font-size:28px;font-weight:950;letter-spacing:.4px}
+    .subText{color:var(--muted);font-size:12px;font-weight:800}
+    .accentL{border-left:4px solid rgba(32,211,255,.95)}
+    .accentP{border-left:4px solid rgba(139,92,246,.95)}
+    .accentR{border-left:4px solid rgba(255,59,92,.95)}
+    .accentG{border-left:4px solid rgba(34,197,94,.95)}
+    .span3{grid-column:span 3}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.12)}
+    thead th{text-align:left;font-size:12px;color:var(--muted);padding:10px;background:rgba(7,11,22,.55);border-bottom:1px solid rgba(255,255,255,.06);font-weight:900}
+    tbody td{padding:10px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.06)}
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr:hover{background:rgba(255,255,255,.03)}
+    .pillBtn{cursor:pointer;padding:8px 10px;border-radius:12px;border:1px solid rgba(45,166,255,.26);background:rgba(45,166,255,.10);color:var(--text);font-weight:950;font-size:12px}
+    .pillBtn.ghost{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02);color:var(--muted);font-weight:900}
+    .pillBtn.danger{border-color:rgba(255,59,92,.3);background:rgba(255,59,92,.1);color:#ffd0d9}
+    .pillBtn.success{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.1);color:#c9f8d7}
+    .sev{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:950;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.08)}
+    .sev.high{background:rgba(255,59,92,.12);border-color:rgba(255,59,92,.28);color:#ffd0d9}
+    .sev.med{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.28);color:#ffe6b5}
+    .sev.low{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.26);color:#c9f8d7}
+    .chartWrap{height:260px;border-radius:14px;border:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.14);overflow:hidden;position:relative}
+    canvas{display:block;width:100%;height:100%}
+    .donutRow{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center}
+    .donut{width:180px;height:180px;border-radius:999px;margin:0 auto;background:conic-gradient(rgba(32,211,255,.95) 0 32%,rgba(139,92,246,.90) 32% 58%,rgba(245,158,11,.92) 58% 73%,rgba(34,197,94,.90) 73% 82%,rgba(255,59,92,.92) 82% 90%,rgba(45,166,255,.80) 90% 100%);position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.45)}
+    .donut:after{content:"";position:absolute;inset:20px;background:linear-gradient(180deg,rgba(10,16,32,.98),rgba(7,11,22,.98));border-radius:999px;border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(45,166,255,.12)}
+    .donutCenter{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;font-weight:950}
+    .donutCenter .n{font-size:26px}
+    .donutCenter .s{font-size:12px;color:var(--muted);font-weight:900;margin-top:2px}
+    .legend{display:flex;flex-direction:column;gap:10px}
+    .legItem{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);font-weight:900}
+    .sw{width:10px;height:10px;border-radius:999px;background:var(--cyan);box-shadow:0 0 0 4px rgba(32,211,255,.10);margin-right:8px;flex:0 0 auto}
+    .legLeft{display:flex;align-items:center;gap:8px}
+    .sw.p{background:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,.10)}
+    .sw.a{background:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.10)}
+    .sw.g{background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.10)}
+    .sw.r{background:var(--red);box-shadow:0 0 0 4px rgba(255,59,92,.10)}
+    .sw.b{background:var(--blue);box-shadow:0 0 0 4px rgba(45,166,255,.10)}
+    .page{display:none}
+    .page.active{display:block}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .input,.select{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);color:var(--text);outline:none;font-weight:900;font-size:13px}
+    .hint{color:var(--muted);font-size:12px;font-weight:800;margin-top:6px}
+
+    /* ---- Entity Lists styles ---- */
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+    .tabBtn{cursor:pointer;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);color:var(--muted);font-weight:900;font-size:12px;transition:.12s}
+    .tabBtn:hover{background:rgba(255,255,255,.04);color:var(--text)}
+    .tabBtn.active{background:rgba(45,166,255,.12);border-color:rgba(45,166,255,.35);color:#cfeaff}
+    .elSection{display:none}
+    .elSection.active{display:block}
+    .elRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);transition:background .1s}
+    .elRow:hover{background:rgba(255,255,255,.02)}
+    .elRow:last-child{border-bottom:none}
+    .elName{font-weight:900;font-size:13px;color:var(--text)}
+    .elMeta{font-size:11px;color:var(--muted);margin-top:2px;font-weight:800}
+    .elActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .actionChip{display:inline-flex;align-items:center;font-size:11px;font-weight:950;padding:3px 9px;border-radius:999px}
+    .actionChip.ban{background:rgba(255,59,92,.12);border:1px solid rgba(255,59,92,.28);color:#ffd0d9}
+    .actionChip.kick{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);color:#ffe6b5}
+    .actionChip.log{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+    .actionChip.warn{background:rgba(45,166,255,.10);border:1px solid rgba(45,166,255,.28);color:#cfeaff}
+    .actionChip.wl{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.28);color:#c9f8d7}
+    .addRow{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,.05)}
+    .addRow .input{flex:1;min-width:0}
+    .toggleRow{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05)}
+    .toggleRow:last-child{border-bottom:none}
+    .toggleLabel{font-size:13px;font-weight:900;color:var(--text)}
+    .toggleSub{font-size:11px;color:var(--muted);font-weight:800;margin-top:2px}
+    .toggle{position:relative;width:36px;height:20px;flex-shrink:0}
+    .toggle input{opacity:0;width:0;height:0;position:absolute}
+    .toggleSlider{position:absolute;inset:0;background:rgba(255,255,255,.1);border-radius:999px;transition:.25s;cursor:pointer}
+    .toggleSlider:before{content:"";position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:rgba(255,255,255,.4);border-radius:50%;transition:.25s}
+    .toggle input:checked+.toggleSlider{background:rgba(34,197,94,.5)}
+    .toggle input:checked+.toggleSlider:before{transform:translateX(16px);background:#c9f8d7}
+    .detLog{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:10px;align-items:flex-start}
+    .detLog:last-child{border-bottom:none}
+    .detLogIcon{font-size:16px;flex-shrink:0;margin-top:1px}
+    .detLogBody{flex:1;min-width:0}
+    .detLogPlayer{font-size:13px;font-weight:900;color:var(--text)}
+    .detLogMsg{font-size:11px;color:var(--muted);font-weight:800;margin-top:2px}
+    .detLogMeta{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+
+    @media(max-width:1100px){
+      .app{grid-template-columns:1fr}
+      .sidebar{height:auto;position:relative}
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .span3,.span4,.span6,.span8,.span12{grid-column:span 6}
+      .banner{height:90px}
+      .donutRow{grid-template-columns:1fr}
+      .donut{margin:0}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brandIcon">🌊</div>
+      <div>
+        <div class="brandTitle">WaveShield Anti-Cheat</div>
+        <div class="brandSub">Customer Area</div>
+      </div>
+    </div>
+
+    <div class="sideSectionTitle">Customer</div>
+    <div class="nav">
+      <button class="ghostLink" type="button"><span class="left"><span class="ico">▦</span>Dashboard</span></button>
+      <button class="ghostLink" type="button"><span class="left"><span class="ico">🎟</span>Redeem</span></button>
+      <button class="ghostLink" type="button"><span class="left"><span class="ico">⬇</span>Download</span></button>
+      <button class="ghostLink" type="button"><span class="left"><span class="ico">📚</span>Configuration Library</span></button>
+      <button class="ghostLink" type="button"><span class="left"><span class="ico">🧩</span>Models</span></button>
+      <button class="ghostLink" type="button"><span class="left"><span class="ico">🔑</span>API Keys</span><span class="beta">Beta</span></button>
+    </div>
+
+    <div class="sideSectionTitle">My Servers</div>
+    <div class="serverBlock">
+      <div class="serverRow" id="serverToggle">
+        <div class="serverName"><span class="dot"></span><span>Demo Server</span></div>
+        <div class="caret" id="serverCaret">▾</div>
+      </div>
+      <div class="nav" id="serverNav" style="margin-top:6px">
+        <button class="active" data-page="dash" type="button"><span class="left"><span class="ico">▣</span>Dashboard</span></button>
+        <button data-page="players" type="button"><span class="left"><span class="ico">👥</span>Players</span></button>
+        <button data-page="map" type="button"><span class="left"><span class="ico">🗺</span>Interactive Map</span></button>
+        <button data-page="multistream" type="button"><span class="left"><span class="ico">📺</span>Multi Stream</span></button>
+        <button data-page="bans" type="button"><span class="left"><span class="ico">🔨</span>Bans</span></button>
+        <button data-page="config" type="button"><span class="left"><span class="ico">⚙</span>Configuration</span></button>
+        <button data-page="entitylists" type="button"><span class="left"><span class="ico">📋</span>Entity Lists</span></button>
+        <button data-page="lookup" type="button"><span class="left"><span class="ico">🔎</span>Lookup</span></button>
+        <button data-page="admins" type="button"><span class="left"><span class="ico">🛡</span>Admins</span></button>
+        <button data-page="logs" type="button"><span class="left"><span class="ico">🧾</span>Logs</span></button>
+        <button data-page="console" type="button"><span class="left"><span class="ico">⌁</span>Console</span></button>
+      </div>
+    </div>
+
+    <div class="supportBlock">
+      <div class="supportLink"><span class="left" style="display:flex;align-items:center;gap:10px"><span class="ico">💬</span><span style="font-weight:900">Support</span></span><span class="badge">Online</span></div>
+      <div class="supportLink"><span class="left" style="display:flex;align-items:center;gap:10px"><span class="ico">📄</span><span style="font-weight:900">Documentation</span></span><span class="badge">v4</span></div>
+      <div class="supportLink"><span class="left" style="display:flex;align-items:center;gap:10px"><span class="ico">🔗</span><span style="font-weight:900">API Reference</span></span><span class="badge">Docs</span></div>
+    </div>
+
+    <div class="userFooter">
+      <div class="userBadge">
+        <span class="discord">🟣</span>
+        <div>
+          <div style="font-weight:950;color:var(--text);font-size:12px">Demo User</div>
+          <div style="font-weight:900;color:var(--muted);font-size:11px">123456789123456789</div>
+        </div>
+      </div>
+      <span class="badge">▾</span>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+    <div class="topbar">
+      <div class="crumbs">
+        <span class="crumbPill">▣</span>
+        <span id="crumbPage">Dashboard</span>
+        <span style="opacity:.7">›</span>
+        <span class="crumbPill">Demo Server</span>
+      </div>
+      <div class="topRight">
+        <span class="chip green">Online</span>
+        <span class="chip blue">v4.6.0</span>
+        <span class="chip orange">Update to v4.6.88</span>
+        <div class="seg" id="rangeSeg">
+          <button class="active" data-range="today" type="button">Today</button>
+          <button data-range="7d" type="button">Last 7 Days</button>
+          <button data-range="30d" type="button">Last 30 Days</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner"><div class="art"></div></div>
+
+    <!-- PAGE: Dashboard -->
+    <section class="page active" id="page-dash">
+      <div class="grid">
+        <div class="card span4"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🛡</span>Server Status</div></div><div class="valueRow"><div class="bigValue" style="font-size:18px">Demo Server</div><span class="chip green">Online</span></div><div class="hint">Heartbeat stable • Last ping 3s ago</div></div>
+        <div class="card span4"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🌐</span>Server IP</div><button class="pillBtn">Reset IP</button></div><div class="bigValue" style="font-size:18px">8.8.8.8</div><div class="hint">Origin locked • Only your proxy is allowed</div></div>
+        <div class="card span4"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🔑</span>License Key</div><div style="display:flex;gap:8px"><button class="pillBtn ghost">👁</button><button class="pillBtn ghost">⎘</button></div></div><div class="bigValue" style="font-size:18px;letter-spacing:.2em">••••••••••••••••••</div><div class="hint">Key is hidden in demo mode</div></div>
+        <div class="card span4"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">📅</span>License Expiration</div></div><div class="valueRow"><div class="bigValue" style="font-size:18px">30 days</div><span class="chip green">in about 1 month</span></div><div class="hint">Renew anytime • No downtime</div></div>
+        <div class="card span3 accentL"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🔌</span>Connections</div></div><div class="bigValue" id="kpiConnections">1 247</div><div class="subText">Last 24h</div></div>
+        <div class="card span3 accentP"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">👤</span>Total Players</div></div><div class="bigValue" id="kpiPlayers">15 823</div><div class="subText">All time</div></div>
+        <div class="card span3 accentR"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🔨</span>Total Bans</div></div><div class="bigValue" id="kpiBans">89</div><div class="subText">All time</div></div>
+        <div class="card span3 accentG"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🟢</span>Online Now</div></div><div class="bigValue" id="kpiOnline">256 <span style="font-size:14px;color:var(--muted);font-weight:900">/300 slots</span></div><div class="subText">Peak today: 241</div></div>
+        <div class="card span6"><div class="cardHeader"><div><div class="cardTitle"><span class="miniIco">📈</span>Server Analytics</div><div class="subText">(last 24h)</div></div><div class="subText">Peak <span style="color:var(--text)">241</span> &nbsp;&nbsp; Avg <span style="color:var(--text)">196</span></div></div><div class="chartWrap"><canvas id="chartAnalytics"></canvas></div><div class="hint">Blue = Players • Red = Bans</div></div>
+        <div class="card span3"><div class="cardHeader"><div><div class="cardTitle"><span class="miniIco">⤵</span>Drop Reasons</div><div class="subText">(last 24h)</div></div></div><div class="donutRow"><div style="position:relative"><div class="donut"></div><div class="donutCenter"><div class="n">320</div><div class="s">drops</div></div></div><div class="legend"><div class="legItem"><div class="legLeft"><span class="sw"></span>By Player</div><div>145</div></div><div class="legItem"><div class="legLeft"><span class="sw p"></span>By Server</div><div>89</div></div><div class="legItem"><div class="legLeft"><span class="sw a"></span>Anticheat</div><div>34</div></div><div class="legItem"><div class="legLeft"><span class="sw b"></span>By Resource</div><div>24</div></div><div class="legItem"><div class="legLeft"><span class="sw r"></span>Crash</div><div>12</div></div><div class="legItem"><div class="legLeft"><span class="sw g"></span>Timeout</div><div>8</div></div><div class="legItem"><div class="legLeft"><span class="sw p"></span>Security</div><div>8</div></div></div></div></div>
+        <div class="card span3"><div class="cardHeader"><div><div class="cardTitle"><span class="miniIco">🎯</span>Detections</div><div class="subText">(last 24h)</div></div></div><div class="donutRow"><div style="position:relative"><div class="donut" style="background:conic-gradient(rgba(139,92,246,.9) 0 24%,rgba(245,158,11,.92) 24% 42%,rgba(32,211,255,.92) 42% 58%,rgba(34,197,94,.90) 58% 72%,rgba(255,59,92,.92) 72% 83%,rgba(45,166,255,.82) 83% 100%);"></div><div class="donutCenter"><div class="n">89</div><div class="s">bans</div></div></div><div class="legend"><div class="legItem"><div class="legLeft"><span class="sw"></span>AimBot Detected</div><div>23</div></div><div class="legItem"><div class="legLeft"><span class="sw p"></span>Silent Aim</div><div>18</div></div><div class="legItem"><div class="legLeft"><span class="sw a"></span>Overlay Detected</div><div>15</div></div><div class="legItem"><div class="legLeft"><span class="sw g"></span>Illegal Weapon Spawn</div><div>12</div></div><div class="legItem"><div class="legLeft"><span class="sw r"></span>Invincibility</div><div>9</div></div><div class="legItem"><div class="legLeft"><span class="sw b"></span>Illegal Vehicle Spawn</div><div>7</div></div><div class="legItem"><div class="legLeft"><span class="sw a"></span>Illegal Ped Spawn</div><div>5</div></div></div></div></div>
+      </div>
+    </section>
+
+    <!-- PAGE: Players -->
+    <section class="page" id="page-players">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">👥</span>Players</div><div class="controls"><input class="input" id="playersSearch" placeholder="Search name / ID / identifier…"/><select class="select" id="playersFilter"><option value="">All</option><option value="flagged">Flagged</option><option value="high">High risk</option></select><button class="pillBtn" id="btnPlayersRefresh">Refresh</button></div></div>
+          <table><thead><tr><th>ID</th><th>Player</th><th>Ping</th><th>Session</th><th>Risk</th><th>Flags</th><th>Actions</th></tr></thead><tbody id="playersTbody"></tbody></table>
+          <div class="hint">Tip: click "Profile" to open a detail modal (demo).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Map -->
+    <section class="page" id="page-map">
+      <div class="grid">
+        <div class="card span8"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🗺</span>Interactive Map</div><div class="controls"><button class="pillBtn ghost" id="btnMapFollow">Follow Selected</button><button class="pillBtn" id="btnMapRandom">Randomize</button></div></div><div class="chartWrap" style="height:420px"><canvas id="mapCanvas"></canvas></div><div class="hint">Demo map: dots simulate players/vehicles.</div></div>
+        <div class="card span4"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">📍</span>Selected</div></div><div class="bigValue" id="mapSelectedName" style="font-size:18px">None</div><div class="hint" id="mapSelectedMeta">Click a dot to select.</div><div style="height:12px"></div><button class="pillBtn" style="width:100%" id="btnMapSpectate">Spectate</button><div style="height:10px"></div><button class="pillBtn ghost" style="width:100%" id="btnMapTP">Teleport to Player</button><div style="height:10px"></div><button class="pillBtn ghost" style="width:100%" id="btnMapFreeze">Freeze</button></div>
+      </div>
+    </section>
+
+    <!-- PAGE: Multi Stream -->
+    <section class="page" id="page-multistream">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">📺</span>Multi Stream</div><div class="controls"><button class="pillBtn" id="btnAddStream">Add Stream</button><button class="pillBtn ghost" id="btnLayout">Layout: 2×2</button></div></div>
+          <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+            <div class="card span6" style="box-shadow:none;border-color:rgba(255,255,255,.06)"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🎥</span>Stream 1</div><span class="badge">Live</span></div><div class="chartWrap" style="height:220px;display:grid;place-items:center;color:var(--muted);font-weight:900">Stream placeholder</div></div>
+            <div class="card span6" style="box-shadow:none;border-color:rgba(255,255,255,.06)"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🎥</span>Stream 2</div><span class="badge">Live</span></div><div class="chartWrap" style="height:220px;display:grid;place-items:center;color:var(--muted);font-weight:900">Stream placeholder</div></div>
+            <div class="card span6" style="box-shadow:none;border-color:rgba(255,255,255,.06)"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🎥</span>Stream 3</div><span class="badge">Idle</span></div><div class="chartWrap" style="height:220px;display:grid;place-items:center;color:var(--muted);font-weight:900">Add a stream source</div></div>
+            <div class="card span6" style="box-shadow:none;border-color:rgba(255,255,255,.06)"><div class="cardHeader"><div class="cardTitle"><span class="miniIco">🎥</span>Stream 4</div><span class="badge">Idle</span></div><div class="chartWrap" style="height:220px;display:grid;place-items:center;color:var(--muted);font-weight:900">Add a stream source</div></div>
+          </div>
+          <div class="hint">In a real build you'd embed RTSP/HLS/WebRTC preview tiles here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Bans -->
+    <section class="page" id="page-bans">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">🔨</span>Bans</div><div class="controls"><input class="input" id="banSearch" placeholder="Search ban ID / player / reason…"/><select class="select" id="banStatus"><option value="">All</option><option value="active">Active</option><option value="expired">Expired</option></select><button class="pillBtn" id="btnBanCreate">Create Ban</button></div></div>
+          <table><thead><tr><th>Ban ID</th><th>Player</th><th>Reason</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="bansTbody"></tbody></table>
+          <div class="hint">Demo data — wire to your backend/API.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Configuration -->
+    <section class="page" id="page-config">
+      <div class="grid">
+        <div class="card span6">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">🧠</span>Detections</div><button class="pillBtn" id="btnSaveConfig">Save</button></div>
+          <div class="controls" style="margin-bottom:10px">
+            <label class="chip"><input type="checkbox" checked/> AimBot</label>
+            <label class="chip"><input type="checkbox" checked/> Silent Aim</label>
+            <label class="chip"><input type="checkbox" checked/> Overlay</label>
+            <label class="chip"><input type="checkbox" checked/> Weapon Spawn</label>
+            <label class="chip"><input type="checkbox" checked/> Vehicle Spawn</label>
+            <label class="chip"><input type="checkbox" checked/> Ped Spawn</label>
+            <label class="chip"><input type="checkbox" checked/> Invincibility</label>
+            <label class="chip"><input type="checkbox" checked/> Lua Injection</label>
+            <label class="chip"><input type="checkbox" checked/> Event Exploit</label>
+          </div>
+          <div class="hint">Toggle detection modules on/off.</div>
+        </div>
+        <div class="card span6">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">⚖</span>Punishments</div></div>
+          <div class="controls" style="margin-bottom:10px">
+            <span class="chip">High → <b style="color:var(--text)">Ban</b></span>
+            <span class="chip">Medium → <b style="color:var(--text)">Kick</b></span>
+            <span class="chip">Low → <b style="color:var(--text)">Log</b></span>
+          </div>
+          <div class="controls">
+            <select class="select"><option>High severity: Ban</option><option>High severity: Kick</option><option>High severity: Log</option></select>
+            <select class="select"><option>Medium severity: Kick</option><option>Medium severity: Ban</option><option>Medium severity: Log</option></select>
+            <select class="select"><option>Low severity: Log</option><option>Low severity: Kick</option><option>Low severity: Ban</option></select>
+          </div>
+          <div class="hint">Ped & vehicle detections inherit the severity rules above.</div>
+        </div>
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">🧱</span>Event Protection Rules</div><button class="pillBtn ghost" id="btnAddRule">Add Rule</button></div>
+          <table><thead><tr><th>Event</th><th>Mode</th><th>Rate Limit</th><th>Token</th><th>Action</th></tr></thead><tbody id="rulesTbody"></tbody></table>
+          <div class="hint">Event Protection rules — wire to WaveShield config.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Entity Lists (NEW) -->
+    <section class="page" id="page-entitylists">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader">
+            <div class="cardTitle"><span class="miniIco">📋</span>Entity Lists</div>
+            <div class="controls">
+              <button class="pillBtn ghost" id="btnElImport">Import CSV</button>
+              <button class="pillBtn" id="btnElSave">Save All</button>
+            </div>
+          </div>
+
+          <!-- Sub-tabs -->
+          <div class="tabs" id="elTabs">
+            <button class="tabBtn active" data-el="pedBL">🚶 Ped Blacklist</button>
+            <button class="tabBtn" data-el="pedWL">✅ Ped Whitelist</button>
+            <button class="tabBtn" data-el="vehBL">🚗 Vehicle Blacklist</button>
+            <button class="tabBtn" data-el="vehWL">✅ Vehicle Whitelist</button>
+            <button class="tabBtn" data-el="wepBL">🔫 Weapon Blacklist</button>
+            <button class="tabBtn" data-el="wepWL">✅ Weapon Whitelist</button>
+            <button class="tabBtn" data-el="evBL">⚡ Event Blacklist</button>
+            <button class="tabBtn" data-el="plWL">🛡 Player Whitelist</button>
+          </div>
+
+          <!-- PED BLACKLIST -->
+          <div class="elSection active" id="el-pedBL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="pedBL-input" placeholder="Ped model name e.g. s_m_y_cop_01, u_m_y_militarysniper…"/>
+                  <select class="select" id="pedBL-action"><option value="ban">Ban</option><option value="kick">Kick</option><option value="warn">Warn</option><option value="log">Log Only</option></select>
+                  <button class="pillBtn" onclick="elAdd('pedBL')">Add</button>
+                </div>
+                <div id="pedBL-list"></div>
+                <div style="padding:8px 12px;border-top:1px solid rgba(255,255,255,.05)"><div class="hint">Models on this list will trigger Ped Spawn Detection when spawned by a player.</div></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">🚨</span>Ped Detection Log</div>
+                <div id="pedDetectLog"></div>
+                <div style="margin-top:14px">
+                  <div class="toggleRow"><div><div class="toggleLabel">Auto-delete on spawn</div><div class="toggleSub">Immediately remove blacklisted peds</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                  <div class="toggleRow"><div><div class="toggleLabel">Punish spawner</div><div class="toggleSub">Apply punishment to player</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                  <div class="toggleRow"><div><div class="toggleLabel">Log to Discord</div><div class="toggleSub">Send webhook on detection</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PED WHITELIST -->
+          <div class="elSection" id="el-pedWL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="pedWL-input" placeholder="Ped model e.g. mp_m_freemode_01, s_m_y_ranger_01…"/>
+                  <input class="input" id="pedWL-note" placeholder="Note e.g. Job ped — ranger" style="max-width:200px"/>
+                  <button class="pillBtn success" onclick="elAdd('pedWL')">Add</button>
+                </div>
+                <div id="pedWL-list"></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">ℹ</span>Whitelist Rules</div>
+                <div class="toggleRow"><div><div class="toggleLabel">Strict mode</div><div class="toggleSub">Block ALL peds not on whitelist</div></div><label class="toggle"><input type="checkbox"/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Whitelist overrides blacklist</div><div class="toggleSub">WL takes priority over BL</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Apply to job ped spawners</div><div class="toggleSub">Include job resource spawns</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="hint" style="margin-top:10px">Whitelisted peds bypass all ped spawn detections.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VEHICLE BLACKLIST -->
+          <div class="elSection" id="el-vehBL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="vehBL-input" placeholder="Vehicle model e.g. hydra, rhino, oppressor2…"/>
+                  <select class="select" id="vehBL-action"><option value="ban">Delete + Ban</option><option value="kick">Delete + Kick</option><option value="warn">Delete + Warn</option><option value="log">Log Only</option></select>
+                  <button class="pillBtn" onclick="elAdd('vehBL')">Add</button>
+                </div>
+                <div id="vehBL-list"></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">🚨</span>Vehicle Detection Log</div>
+                <div id="vehDetectLog"></div>
+                <div style="margin-top:14px">
+                  <div class="toggleRow"><div><div class="toggleLabel">Auto-delete vehicle</div><div class="toggleSub">Remove on spawn</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                  <div class="toggleRow"><div><div class="toggleLabel">Detect model spoofing</div><div class="toggleSub">Flag spoofed vehicle hashes</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VEHICLE WHITELIST -->
+          <div class="elSection" id="el-vehWL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="vehWL-input" placeholder="Vehicle model e.g. police, ambulance, sultan…"/>
+                  <input class="input" id="vehWL-note" placeholder="Note e.g. Police job" style="max-width:200px"/>
+                  <button class="pillBtn success" onclick="elAdd('vehWL')">Add</button>
+                </div>
+                <div id="vehWL-list"></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">ℹ</span>Vehicle Whitelist Rules</div>
+                <div class="toggleRow"><div><div class="toggleLabel">Strict mode</div><div class="toggleSub">Block ALL non-whitelisted vehicles</div></div><label class="toggle"><input type="checkbox"/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Allow job vehicle bypass</div><div class="toggleSub">EMS/Police jobs exempt</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Notify on unlisted spawn</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEAPON BLACKLIST -->
+          <div class="elSection" id="el-wepBL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="wepBL-input" placeholder="Weapon hash e.g. WEAPON_MINIGUN, WEAPON_RAILGUN…"/>
+                  <select class="select" id="wepBL-action"><option value="ban">Remove + Ban</option><option value="kick">Remove + Kick</option><option value="warn">Remove + Warn</option><option value="log">Log Only</option></select>
+                  <button class="pillBtn" onclick="elAdd('wepBL')">Add</button>
+                </div>
+                <div id="wepBL-list"></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">⚙</span>Weapon Detection Options</div>
+                <div class="toggleRow"><div><div class="toggleLabel">Auto-remove weapon</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Check on player spawn</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Check on pickup</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Detect hash spoofing</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Anti-unlimited ammo</div><div class="toggleSub">Flag abnormal ammo counts</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEAPON WHITELIST -->
+          <div class="elSection" id="el-wepWL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="wepWL-input" placeholder="Weapon hash e.g. WEAPON_PISTOL, WEAPON_NIGHTSTICK…"/>
+                  <input class="input" id="wepWL-note" placeholder="Note e.g. Police sidearm" style="max-width:200px"/>
+                  <button class="pillBtn success" onclick="elAdd('wepWL')">Add</button>
+                </div>
+                <div id="wepWL-list"></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">ℹ</span>Job Bypass</div>
+                <div class="toggleRow"><div><div class="toggleLabel">Police job bypass</div><div class="toggleSub">Skip checks for police role</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Admin bypass all</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">EMS job bypass</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EVENT BLACKLIST -->
+          <div class="elSection" id="el-evBL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="evBL-input" placeholder="Event name e.g. esx:giveItem, banking:deposit…"/>
+                  <select class="select" id="evBL-action"><option value="ban">Block + Ban</option><option value="kick">Block + Kick</option><option value="warn">Block + Warn</option><option value="log">Log Only</option></select>
+                  <button class="pillBtn" onclick="elAdd('evBL')">Add</button>
+                </div>
+                <div id="evBL-list"></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">⚙</span>Event Protection</div>
+                <div class="toggleRow"><div><div class="toggleLabel">Token validation</div><div class="toggleSub">All events require valid token</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Argument type checking</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Per-player rate limit</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.05)"><span style="font-size:13px;font-weight:900">Max triggers/sec</span><input class="input" value="20" style="width:70px;padding:6px 10px"/></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLAYER WHITELIST -->
+          <div class="elSection" id="el-plWL">
+            <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+              <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06);padding:0;overflow:hidden">
+                <div class="addRow">
+                  <input class="input" id="plWL-input" placeholder="License e.g. license:abc123def456…"/>
+                  <select class="select" id="plWL-role"><option value="Admin">Admin</option><option value="Moderator">Moderator</option><option value="Dev">Dev</option><option value="Tester">Tester</option><option value="VIP">VIP</option></select>
+                  <button class="pillBtn success" onclick="elAdd('plWL')">Add</button>
+                </div>
+                <div id="plWL-list"></div>
+              </div>
+              <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)">
+                <div class="cardTitle" style="margin-bottom:12px"><span class="miniIco">🛡</span>Bypass Permissions</div>
+                <div class="toggleRow"><div><div class="toggleLabel">Skip ped spawn checks</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Skip vehicle blacklist</div></div><label class="toggle"><input type="checkbox"/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Skip weapon blacklist</div></div><label class="toggle"><input type="checkbox"/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Skip event rate limit</div></div><label class="toggle"><input type="checkbox" checked/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Skip aimbot detection</div></div><label class="toggle"><input type="checkbox"/><div class="toggleSlider"></div></label></div>
+                <div class="toggleRow"><div><div class="toggleLabel">Allow all entity spawns</div></div><label class="toggle"><input type="checkbox"/><div class="toggleSlider"></div></label></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /card -->
+      </div><!-- /grid -->
+    </section>
+
+    <!-- PAGE: Lookup -->
+    <section class="page" id="page-lookup">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">🔎</span>Lookup</div><div class="controls"><input class="input" id="lookupInput" placeholder="Search license / discord / steam / ip…"/><button class="pillBtn" id="btnLookup">Search</button></div></div>
+          <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:14px">
+            <div class="card span4" style="box-shadow:none;border-color:rgba(255,255,255,.06)"><div class="cardTitle"><span class="miniIco">👤</span>Result</div><div class="bigValue" id="lookupName" style="font-size:18px;margin-top:10px">—</div><div class="hint" id="lookupMeta">Enter an identifier and hit Search.</div></div>
+            <div class="card span8" style="box-shadow:none;border-color:rgba(255,255,255,.06)"><div class="cardTitle"><span class="miniIco">🧾</span>History</div><table style="margin-top:10px"><thead><tr><th>Date</th><th>Type</th><th>Details</th></tr></thead><tbody id="lookupHistory"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Admins -->
+    <section class="page" id="page-admins">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">🛡</span>Admins</div><div class="controls"><button class="pillBtn" id="btnAddAdmin">Add Admin</button><button class="pillBtn ghost" id="btnRoles">Roles</button></div></div>
+          <table><thead><tr><th>Name</th><th>Role</th><th>Discord</th><th>Last Active</th><th>Action</th></tr></thead><tbody id="adminsTbody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Logs -->
+    <section class="page" id="page-logs">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">🧾</span>Logs</div><div class="controls"><select class="select" id="logType"><option value="">All</option><option value="detection">Detections</option><option value="ped">Ped Detection</option><option value="vehicle">Vehicle Detection</option><option value="event">Events</option><option value="admin">Admin actions</option></select><input class="input" id="logSearch" placeholder="Search logs…"/><button class="pillBtn ghost" id="btnExportLogs">Export</button></div></div>
+          <table><thead><tr><th>Time</th><th>Category</th><th>Message</th><th>Severity</th></tr></thead><tbody id="logsTbody"></tbody></table>
+          <div class="hint">Single pane of glass — all events including ped & vehicle detections.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Console -->
+    <section class="page" id="page-console">
+      <div class="grid">
+        <div class="card span12">
+          <div class="cardHeader"><div class="cardTitle"><span class="miniIco">⌁</span>Console</div><div class="controls"><button class="pillBtn ghost" id="btnClearConsole">Clear</button><button class="pillBtn" id="btnRunCmd">Run</button></div></div>
+          <div class="chartWrap" style="height:320px;padding:12px;overflow:auto"><pre id="consoleOut" style="margin:0;color:#cfeaff;font-weight:900;white-space:pre-wrap;"></pre></div>
+          <div style="height:10px"></div>
+          <div class="controls" style="width:100%">
+            <input class="input" id="consoleCmd" placeholder="Type a command… e.g., waveshield reload" style="flex:1"/>
+            <select class="select" id="consolePreset">
+              <option value="">Presets…</option>
+              <option>waveshield reload</option>
+              <option>waveshield clearvehicles</option>
+              <option>waveshield clearobjects</option>
+              <option>waveshield clearpeds</option>
+              <option>waveshield ban 14 Aimbot</option>
+              <option>waveshield unban #3847</option>
+            </select>
+          </div>
+          <div class="hint">Demo console only.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ===== SIDEBAR TOGGLE =====
+const serverToggle=document.getElementById("serverToggle");
+const serverNav=document.getElementById("serverNav");
+const serverCaret=document.getElementById("serverCaret");
+let serverOpen=true;
+serverToggle.addEventListener("click",()=>{serverOpen=!serverOpen;serverNav.style.display=serverOpen?"flex":"none";serverCaret.textContent=serverOpen?"▾":"▸"});
+
+// ===== NAVIGATION =====
+const pageNames={dash:"Dashboard",players:"Players",map:"Interactive Map",multistream:"Multi Stream",bans:"Bans",config:"Configuration",entitylists:"Entity Lists",lookup:"Lookup",admins:"Admins",logs:"Logs",console:"Console"};
+serverNav.addEventListener("click",(e)=>{
+  const btn=e.target.closest("button[data-page]");
+  if(!btn) return;
+  const key=btn.dataset.page;
+  [...serverNav.querySelectorAll("button")].forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page-"+key).classList.add("active");
+  document.getElementById("crumbPage").textContent=pageNames[key]||key;
+  if(key==="entitylists") initEntityLists();
+  if(key==="map"){fitMap();drawMap();}
+});
+
+// ===== RANGE SEG =====
+const seg=document.getElementById("rangeSeg");
+seg.addEventListener("click",(e)=>{
+  const b=e.target.closest("button[data-range]");
+  if(!b) return;
+  [...seg.querySelectorAll("button")].forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  const r=b.dataset.range;
+  const mult=r==="today"?1:(r==="7d"?5:10);
+  document.getElementById("kpiConnections").textContent=formatNum(1247*mult);
+  document.getElementById("kpiPlayers").textContent=formatNum(15823*mult);
+  document.getElementById("kpiBans").textContent=String(89*(r==="today"?1:(r==="7d"?2:3)));
+});
+function formatNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+
+// ===== DATA =====
+const playersData=[
+  {id:14,name:"PlayerX",ping:42,session:"01:32",risk:"High",flags:2,ident:"license:abcd…"},
+  {id:7,name:"PlayerY",ping:55,session:"00:19",risk:"Medium",flags:1,ident:"license:efgh…"},
+  {id:22,name:"PlayerZ",ping:33,session:"02:04",risk:"Low",flags:0,ident:"license:ijkl…"},
+  {id:3,name:"PlayerA",ping:71,session:"00:51",risk:"Low",flags:0,ident:"license:mnop…"},
+  {id:19,name:"PlayerB",ping:61,session:"00:07",risk:"Medium",flags:1,ident:"discord:7788…"},
+];
+const bansData=[
+  {id:"#3847",player:"PlayerQ",reason:"Aimbot",date:"2026-03-02",status:"Active"},
+  {id:"#3811",player:"PlayerR",reason:"Lua Injection",date:"2026-02-27",status:"Active"},
+  {id:"#3720",player:"PlayerS",reason:"Illegal Ped Spawn",date:"2026-02-10",status:"Active"},
+  {id:"#3698",player:"PlayerT",reason:"Blacklisted Vehicle",date:"2026-02-04",status:"Expired"},
+];
+const rulesData=[
+  {event:"esx:addInventoryItem",mode:"Protected",rate:"10/s",token:"Required"},
+  {event:"qb-core:server:addMoney",mode:"Protected",rate:"5/s",token:"Required"},
+  {event:"admin:giveWeapon",mode:"Blocked",rate:"0/s",token:"—"},
+  {event:"spawnVehicle",mode:"Protected",rate:"2/s",token:"Required"},
+  {event:"spawnPed",mode:"Protected",rate:"3/s",token:"Required"},
+];
+const adminsData=[
+  {name:"Demo Admin",role:"Owner",discord:"123456789123456789",last:"2 min ago"},
+  {name:"Mod Alpha",role:"Moderator",discord:"998877665544332211",last:"1 h ago"},
+  {name:"Staff Beta",role:"Support",discord:"112233445566778899",last:"Yesterday"},
+];
+const logsData=[
+  {t:"19:21",cat:"detection",msg:"PlayerX • Lua Injection flagged (heartbeat mismatch)",sev:"high"},
+  {t:"19:18",cat:"event",msg:"PlayerY • Protected event spam blocked (rate limit)",sev:"med"},
+  {t:"19:10",cat:"ped",msg:"PlayerX • Blacklisted ped spawned: u_m_y_militarysniper — auto-removed",sev:"high"},
+  {t:"19:02",cat:"vehicle",msg:"PlayerY • Blacklisted vehicle spawned: hydra — deleted + kicked",sev:"high"},
+  {t:"18:55",cat:"ped",msg:"PlayerB • Blacklisted ped spawned: s_m_y_cop_01 — warned",sev:"med"},
+  {t:"18:47",cat:"detection",msg:"PlayerA • Aimbot pattern score 0.93",sev:"high"},
+  {t:"18:31",cat:"admin",msg:"Admin • Entity Lists updated (ped BL + vehicle BL)",sev:"low"},
+  {t:"18:20",cat:"vehicle",msg:"PlayerQ • Blacklisted vehicle: rhino — deleted + logged",sev:"med"},
+];
+
+// ===== ENTITY LISTS DATA =====
+const EL={
+  pedBL:[
+    {name:"s_m_y_cop_01",action:"kick",added:"Admin",date:"2025-11-20"},
+    {name:"u_m_y_militarysniper",action:"ban",added:"Admin",date:"2025-11-18"},
+    {name:"s_m_y_swat_01",action:"kick",added:"Mod",date:"2025-11-15"},
+    {name:"a_m_y_terrorist",action:"ban",added:"AutoBan",date:"2025-11-10"},
+  ],
+  pedWL:[
+    {name:"mp_m_freemode_01",note:"Base male freemode",date:"2025-10-01"},
+    {name:"mp_f_freemode_01",note:"Base female freemode",date:"2025-10-01"},
+    {name:"s_m_y_ranger_01",note:"Park ranger job",date:"2025-11-01"},
+  ],
+  vehBL:[
+    {name:"hydra",action:"ban",added:"Admin",date:"2025-11-19"},
+    {name:"rhino",action:"kick",added:"Admin",date:"2025-11-19"},
+    {name:"oppressor2",action:"kick",added:"Mod",date:"2025-11-17"},
+    {name:"lazer",action:"ban",added:"AutoBan",date:"2025-11-14"},
+    {name:"thruster",action:"warn",added:"Admin",date:"2025-11-10"},
+  ],
+  vehWL:[
+    {name:"police",note:"Police job",date:"2025-10-01"},
+    {name:"police2",note:"Police job",date:"2025-10-01"},
+    {name:"ambulance",note:"EMS job",date:"2025-10-01"},
+    {name:"firetruck",note:"Fire dept",date:"2025-10-02"},
+  ],
+  wepBL:[
+    {name:"WEAPON_MINIGUN",action:"ban",added:"Admin",date:"2025-11-20"},
+    {name:"WEAPON_RAILGUN",action:"ban",added:"AutoBan",date:"2025-11-18"},
+    {name:"WEAPON_HOMINGLAUNCHER",action:"kick",added:"Mod",date:"2025-11-14"},
+  ],
+  wepWL:[
+    {name:"WEAPON_PISTOL",note:"Default sidearm",date:"2025-10-01"},
+    {name:"WEAPON_KNIFE",note:"Melee RP",date:"2025-10-01"},
+    {name:"WEAPON_NIGHTSTICK",note:"Police job",date:"2025-10-01"},
+  ],
+  evBL:[
+    {name:"esx:giveItem",action:"ban",added:"Admin",date:"2025-11-20"},
+    {name:"banking:serverDeposit",action:"kick",added:"Admin",date:"2025-11-18"},
+    {name:"vrp:giveMoneyById",action:"ban",added:"AutoBan",date:"2025-11-10"},
+  ],
+  plWL:[
+    {name:"license:a1b2c3d4e5f6",role:"Admin",added:"SuperAdmin",date:"2025-10-01"},
+    {name:"license:9f8e7d6c5b4a",role:"Dev",added:"SuperAdmin",date:"2025-10-01"},
+    {name:"license:1122334455aa",role:"Moderator",added:"Admin",date:"2025-11-10"},
+  ],
+};
+
+const PED_DETECTIONS=[
+  {player:"PlayerX",model:"u_m_y_militarysniper",action:"Banned",sev:"high",t:"19:10"},
+  {player:"PlayerB",model:"s_m_y_cop_01",action:"Warned",sev:"med",t:"18:55"},
+  {player:"PlayerY",model:"a_m_y_terrorist",action:"Kicked",sev:"high",t:"17:33"},
+];
+const VEH_DETECTIONS=[
+  {player:"PlayerY",model:"hydra",action:"Deleted + Kicked",sev:"high",t:"19:02"},
+  {player:"PlayerQ",model:"rhino",action:"Deleted + Logged",sev:"med",t:"18:20"},
+];
+
+// ===== RENDER ENTITY LIST =====
+function renderEL(key){
+  const data=EL[key];
+  const isWL=key.includes("WL");
+  const el=document.getElementById(key+"-list");
+  if(!el) return;
+  if(!data||data.length===0){el.innerHTML=`<div style="padding:14px 12px;color:var(--muted);font-weight:800;font-size:13px">No entries yet.</div>`;return;}
+  el.innerHTML=data.map((e,i)=>`
+    <div class="elRow">
+      <div>
+        <div class="elName">${e.name}</div>
+        <div class="elMeta">${e.note||e.added||''} ${e.role?`<span style="color:var(--cyan)">${e.role}</span>`:''} — ${e.date}</div>
+      </div>
+      <div class="elActions">
+        ${e.action?`<span class="actionChip ${e.action}">${e.action.toUpperCase()}</span>`:''}
+        ${isWL?`<span class="actionChip wl">WHITELISTED</span>`:''}
+        <button class="pillBtn ghost" style="padding:5px 10px;font-size:11px" onclick="elRemove('${key}',${i})">Remove</button>
+      </div>
+    </div>`).join('');
+}
+
+function elAdd(key){
+  const isWL=key.includes("WL");
+  const inp=document.getElementById(key+"-input");
+  const val=(inp?.value||"").trim();
+  if(!val){alert("Enter a value first.");return;}
+  const entry={name:val,date:new Date().toISOString().split("T")[0]};
+  if(!isWL){
+    const sel=document.getElementById(key+"-action");
+    entry.action=sel?sel.value:"log";
+    entry.added="Admin";
+  } else {
+    const noteEl=document.getElementById(key+"-note");
+    const roleEl=document.getElementById(key+"-role");
+    entry.note=noteEl?noteEl.value:"Manually added";
+    if(roleEl) entry.role=roleEl.value;
+  }
+  EL[key].unshift(entry);
+  renderEL(key);
+  if(inp) inp.value="";
+  // also push to logs
+  logsData.unshift({t:new Date().toTimeString().slice(0,5),cat:"admin",msg:`Entity Lists • Added to ${key}: ${val}`,sev:"low"});
+}
+
+function elRemove(key,idx){
+  EL[key].splice(idx,1);
+  renderEL(key);
+}
+
+// ===== PED / VEH DETECT LOGS =====
+function renderPedLog(){
+  const el=document.getElementById("pedDetectLog");
+  if(!el) return;
+  el.innerHTML=PED_DETECTIONS.map(d=>`
+    <div class="detLog">
+      <div class="detLogIcon">🚶</div>
+      <div class="detLogBody">
+        <div class="detLogPlayer">${d.player}</div>
+        <div class="detLogMsg">Spawned: <b style="color:#ffd0d9">${d.model}</b></div>
+        <div class="detLogMeta"><span class="sev ${d.sev}">● ${d.sev==="high"?"High":"Med"}</span><span class="badge">${d.action}</span><span style="color:var(--muted);font-size:11px">${d.t}</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderVehLog(){
+  const el=document.getElementById("vehDetectLog");
+  if(!el) return;
+  el.innerHTML=VEH_DETECTIONS.map(d=>`
+    <div class="detLog">
+      <div class="detLogIcon">🚗</div>
+      <div class="detLogBody">
+        <div class="detLogPlayer">${d.player}</div>
+        <div class="detLogMsg">Spawned: <b style="color:#ffd0d9">${d.model}</b></div>
+        <div class="detLogMeta"><span class="sev ${d.sev}">● ${d.sev==="high"?"High":"Med"}</span><span class="badge">${d.action}</span><span style="color:var(--muted);font-size:11px">${d.t}</span></div>
+      </div>
+    </div>`).join('');
+}
+
+// ===== ENTITY LIST TABS =====
+document.getElementById("elTabs").addEventListener("click",(e)=>{
+  const btn=e.target.closest(".tabBtn");
+  if(!btn) return;
+  const key=btn.dataset.el;
+  [...document.querySelectorAll(".tabBtn")].forEach(b=>b.classList.remove("active"));
+  [...document.querySelectorAll(".elSection")].forEach(s=>s.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("el-"+key).classList.add("active");
+  renderEL(key);
+  if(key==="pedBL") renderPedLog();
+  if(key==="vehBL") renderVehLog();
+});
+
+function initEntityLists(){
+  renderEL("pedBL");
+  renderPedLog();
+}
+
+document.getElementById("btnElImport").addEventListener("click",()=>alert("Demo: import CSV"));
+document.getElementById("btnElSave").addEventListener("click",()=>alert("Demo: all entity lists saved"));
+
+// ===== PLAYERS =====
+const playersTbody=document.getElementById("playersTbody");
+const playersSearch=document.getElementById("playersSearch");
+const playersFilter=document.getElementById("playersFilter");
+function renderPlayers(){
+  const q=(playersSearch.value||"").toLowerCase().trim();
+  const f=playersFilter.value;
+  const rows=playersData.filter(p=>{
+    const mq=!q||(p.name.toLowerCase().includes(q)||String(p.id).includes(q)||p.ident.toLowerCase().includes(q));
+    if(!mq) return false;
+    if(f==="flagged") return p.flags>0;
+    if(f==="high") return p.risk==="High";
+    return true;
+  });
+  playersTbody.innerHTML=rows.map(p=>`
+    <tr>
+      <td>${p.id}</td>
+      <td><b>${p.name}</b><div style="color:var(--muted);font-size:12px;font-weight:900">${p.ident}</div></td>
+      <td>${p.ping}ms</td><td>${p.session}</td>
+      <td>${riskBadge(p.risk)}</td><td>${p.flags}</td>
+      <td><button class="pillBtn ghost" onclick="alert('Demo profile for ${p.name}')">Profile</button> <button class="pillBtn" onclick="alert('Demo action')">Action</button></td>
+    </tr>`).join("")||`<tr><td colspan="7" style="color:var(--muted);font-weight:900">No results.</td></tr>`;
+}
+function riskBadge(r){
+  if(r==="High") return`<span class="sev high">● High</span>`;
+  if(r==="Medium") return`<span class="sev med">● Medium</span>`;
+  return`<span class="sev low">● Low</span>`;
+}
+playersSearch.addEventListener("input",renderPlayers);
+playersFilter.addEventListener("change",renderPlayers);
+document.getElementById("btnPlayersRefresh").addEventListener("click",()=>alert("Demo refresh"));
+
+// ===== BANS =====
+const bansTbody=document.getElementById("bansTbody");
+const banSearch=document.getElementById("banSearch");
+const banStatus=document.getElementById("banStatus");
+function renderBans(){
+  const q=(banSearch.value||"").toLowerCase().trim();
+  const s=banStatus.value;
+  const rows=bansData.filter(b=>{
+    const mq=!q||(b.id.toLowerCase().includes(q)||b.player.toLowerCase().includes(q)||b.reason.toLowerCase().includes(q));
+    if(!mq) return false;
+    if(s==="active") return b.status==="Active";
+    if(s==="expired") return b.status==="Expired";
+    return true;
+  });
+  bansTbody.innerHTML=rows.map(b=>`
+    <tr>
+      <td><b>${b.id}</b></td><td>${b.player}</td><td>${b.reason}</td>
+      <td style="color:var(--muted);font-weight:900">${b.date}</td>
+      <td><span class="badge">${b.status}</span></td>
+      <td><button class="pillBtn ghost" onclick="alert('View ${b.id}')">View</button> <button class="pillBtn" onclick="alert('Manage ${b.id}')">Manage</button></td>
+    </tr>`).join("")||`<tr><td colspan="6" style="color:var(--muted);font-weight:900">No results.</td></tr>`;
+}
+banSearch.addEventListener("input",renderBans);
+banStatus.addEventListener("change",renderBans);
+document.getElementById("btnBanCreate").addEventListener("click",()=>alert("Demo create ban"));
+
+// ===== CONFIG =====
+const rulesTbody=document.getElementById("rulesTbody");
+function renderRules(){
+  rulesTbody.innerHTML=rulesData.map(r=>`
+    <tr>
+      <td><b>${r.event}</b></td><td>${r.mode}</td><td>${r.rate}</td><td>${r.token}</td>
+      <td><button class="pillBtn ghost" onclick="alert('Edit ${r.event}')">Edit</button></td>
+    </tr>`).join("");
+}
+document.getElementById("btnAddRule").addEventListener("click",()=>alert("Demo add rule"));
+document.getElementById("btnSaveConfig").addEventListener("click",()=>alert("Demo saved"));
+
+// ===== LOOKUP =====
+document.getElementById("btnLookup").addEventListener("click",()=>{
+  const q=(document.getElementById("lookupInput").value||"").trim();
+  const ln=document.getElementById("lookupName");
+  const lm=document.getElementById("lookupMeta");
+  const lh=document.getElementById("lookupHistory");
+  if(!q){ln.textContent="—";lm.textContent="Enter an identifier and hit Search.";lh.innerHTML="";return;}
+  const hit=playersData.find(p=>p.ident.toLowerCase().includes(q.toLowerCase()))||playersData[0];
+  ln.textContent=hit.name;
+  lm.textContent=`Matched: ${hit.ident} • Risk: ${hit.risk}`;
+  lh.innerHTML=`<tr><td>Today</td><td>Join</td><td>Connected to server</td></tr><tr><td>Today</td><td>Flag</td><td>${hit.flags>0?"Suspicious activity logged":"No suspicious activity"}</td></tr><tr><td>Last week</td><td>History</td><td>Previous identifiers seen</td></tr>`;
+});
+
+// ===== ADMINS =====
+const adminsTbody=document.getElementById("adminsTbody");
+function renderAdmins(){
+  adminsTbody.innerHTML=adminsData.map(a=>`
+    <tr>
+      <td><b>${a.name}</b></td><td><span class="badge">${a.role}</span></td>
+      <td style="color:var(--muted);font-weight:900">${a.discord}</td>
+      <td style="color:var(--muted);font-weight:900">${a.last}</td>
+      <td><button class="pillBtn ghost" onclick="alert('Edit ${a.name}')">Edit</button></td>
+    </tr>`).join("");
+}
+document.getElementById("btnAddAdmin").addEventListener("click",()=>alert("Demo add admin"));
+document.getElementById("btnRoles").addEventListener("click",()=>alert("Demo roles"));
+
+// ===== LOGS =====
+const logsTbody=document.getElementById("logsTbody");
+const logType=document.getElementById("logType");
+const logSearch=document.getElementById("logSearch");
+function renderLogs(){
+  const t=logType.value;
+  const q=(logSearch.value||"").toLowerCase().trim();
+  const rows=logsData.filter(l=>{
+    const mt=!t||l.cat===t;
+    const mq=!q||l.msg.toLowerCase().includes(q)||l.cat.includes(q);
+    return mt&&mq;
+  });
+  logsTbody.innerHTML=rows.map(l=>`
+    <tr>
+      <td>${l.t}</td>
+      <td><span class="badge ${l.cat==='ped'||l.cat==='vehicle'?'red':l.cat==='admin'?'green':''}">${l.cat}</span></td>
+      <td>${l.msg}</td>
+      <td>${sevPill(l.sev)}</td>
+    </tr>`).join("")||`<tr><td colspan="4" style="color:var(--muted);font-weight:900">No results.</td></tr>`;
+}
+function sevPill(s){
+  if(s==="high") return`<span class="sev high">● High</span>`;
+  if(s==="med") return`<span class="sev med">● Medium</span>`;
+  return`<span class="sev low">● Low</span>`;
+}
+logType.addEventListener("change",renderLogs);
+logSearch.addEventListener("input",renderLogs);
+document.getElementById("btnExportLogs").addEventListener("click",()=>alert("Demo export"));
+
+// ===== CONSOLE =====
+const consoleOut=document.getElementById("consoleOut");
+const consoleCmd=document.getElementById("consoleCmd");
+const consolePreset=document.getElementById("consolePreset");
+function logLine(s){consoleOut.textContent+=s+"\n";consoleOut.parentElement.scrollTop=consoleOut.parentElement.scrollHeight;}
+logLine("[system] connected to Demo Server console");
+logLine("[waveshield] ready");
+logLine("[waveshield] ped detection: ACTIVE — 4 models blacklisted");
+logLine("[waveshield] vehicle detection: ACTIVE — 5 models blacklisted");
+consolePreset.addEventListener("change",()=>{if(!consolePreset.value) return;consoleCmd.value=consolePreset.value;});
+document.getElementById("btnRunCmd").addEventListener("click",()=>{
+  const cmd=consoleCmd.value.trim();
+  if(!cmd) return;
+  logLine("> "+cmd);
+  logLine("[ok] (demo) command accepted");
+  consoleCmd.value="";
+});
+document.getElementById("btnClearConsole").addEventListener("click",()=>{consoleOut.textContent="";logLine("[system] cleared");});
+
+// ===== CHARTS =====
+function drawAnalytics(){
+  const c=document.getElementById("chartAnalytics");
+  if(!c) return;
+  const ctx=c.getContext("2d");
+  const wrap=c.parentElement.getBoundingClientRect();
+  c.width=Math.max(300,Math.floor(wrap.width*devicePixelRatio));
+  c.height=Math.max(180,Math.floor(wrap.height*devicePixelRatio));
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.strokeStyle="rgba(255,255,255,.06)";ctx.lineWidth=1*devicePixelRatio;
+  const pad=18*devicePixelRatio,W=c.width,H=c.height;
+  for(let i=0;i<=10;i++){const x=pad+(W-2*pad)*(i/10);ctx.beginPath();ctx.moveTo(x,pad);ctx.lineTo(x,H-pad);ctx.stroke();}
+  for(let i=0;i<=6;i++){const y=pad+(H-2*pad)*(i/6);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();}
+  const pts=[],bans=[],n=28;
+  for(let i=0;i<n;i++){const t=i/(n-1);const wave=(t*4)%1;pts.push(160+60*(1-Math.abs(wave*2-1))+(Math.sin(i*.6)*8));bans.push(8+Math.max(0,Math.sin(i*.35))*10);}
+  const maxY=260;
+  const toX=i=>pad+(W-2*pad)*(i/(n-1));
+  const toY=v=>(H-pad)-(v/maxY)*(H-2*pad);
+  ctx.beginPath();ctx.moveTo(toX(0),toY(pts[0]));for(let i=1;i<n;i++)ctx.lineTo(toX(i),toY(pts[i]));ctx.lineTo(toX(n-1),H-pad);ctx.lineTo(toX(0),H-pad);ctx.closePath();
+  const grad=ctx.createLinearGradient(0,pad,0,H-pad);grad.addColorStop(0,"rgba(45,166,255,.42)");grad.addColorStop(1,"rgba(45,166,255,.06)");ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();ctx.moveTo(toX(0),toY(pts[0]));for(let i=1;i<n;i++)ctx.lineTo(toX(i),toY(pts[i]));ctx.strokeStyle="rgba(45,166,255,.95)";ctx.lineWidth=2.2*devicePixelRatio;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(toX(0),toY(bans[0]));for(let i=1;i<n;i++)ctx.lineTo(toX(i),toY(bans[i]));ctx.strokeStyle="rgba(255,59,92,.95)";ctx.lineWidth=2*devicePixelRatio;ctx.stroke();
+  ctx.fillStyle="rgba(234,240,255,.9)";ctx.font=`${12*devicePixelRatio}px sans-serif`;ctx.fillText("Players",pad+6*devicePixelRatio,H-8*devicePixelRatio);
+  ctx.fillStyle="rgba(255,59,92,.9)";ctx.fillText("Bans",pad+70*devicePixelRatio,H-8*devicePixelRatio);
+}
+
+// ===== MAP =====
+const mapC=document.getElementById("mapCanvas");
+const mapCtx=mapC.getContext("2d");
+let mapDots=[],selectedIdx=-1;
+function fitMap(){const wrap=mapC.parentElement.getBoundingClientRect();mapC.width=Math.max(360,Math.floor(wrap.width*devicePixelRatio));mapC.height=Math.max(260,Math.floor(wrap.height*devicePixelRatio));}
+function seedMap(){mapDots=[];for(let i=0;i<18;i++){mapDots.push({x:Math.random()*.9+.05,y:Math.random()*.9+.05,r:Math.random()*2+3,type:Math.random()<.75?"player":"vehicle",name:i<playersData.length?playersData[i].name:"Unit"+(i+1)});}selectedIdx=-1;setSelected(null);drawMap();}
+function drawMap(){
+  mapCtx.clearRect(0,0,mapC.width,mapC.height);
+  mapCtx.fillStyle="rgba(0,0,0,.18)";mapCtx.fillRect(0,0,mapC.width,mapC.height);
+  mapCtx.strokeStyle="rgba(255,255,255,.05)";mapCtx.lineWidth=1*devicePixelRatio;
+  for(let i=0;i<=10;i++){const x=(mapC.width/10)*i;mapCtx.beginPath();mapCtx.moveTo(x,0);mapCtx.lineTo(x,mapC.height);mapCtx.stroke();}
+  for(let i=0;i<=7;i++){const y=(mapC.height/7)*i;mapCtx.beginPath();mapCtx.moveTo(0,y);mapCtx.lineTo(mapC.width,y);mapCtx.stroke();}
+  mapDots.forEach((d,i)=>{
+    const x=d.x*mapC.width,y=d.y*mapC.height,rr=d.r*devicePixelRatio;
+    mapCtx.beginPath();mapCtx.arc(x,y,rr*3.2,0,Math.PI*2);mapCtx.fillStyle=d.type==="player"?"rgba(32,211,255,.10)":"rgba(245,158,11,.10)";mapCtx.fill();
+    mapCtx.beginPath();mapCtx.arc(x,y,rr,0,Math.PI*2);mapCtx.fillStyle=d.type==="player"?"rgba(32,211,255,.95)":"rgba(245,158,11,.95)";mapCtx.fill();
+    if(i===selectedIdx){mapCtx.beginPath();mapCtx.arc(x,y,rr*2.2,0,Math.PI*2);mapCtx.strokeStyle="rgba(45,166,255,.95)";mapCtx.lineWidth=2*devicePixelRatio;mapCtx.stroke();}
+  });
+}
+function setSelected(d){
+  document.getElementById("mapSelectedName").textContent=d?d.name:"None";
+  document.getElementById("mapSelectedMeta").textContent=d?`${d.type==="player"?"Player":"Vehicle"} • x=${Math.round(d.x*100)} y=${Math.round(d.y*100)}`:"Click a dot to select.";
+}
+mapC.addEventListener("click",(e)=>{
+  const rect=mapC.getBoundingClientRect();
+  const x=(e.clientX-rect.left)*devicePixelRatio,y=(e.clientY-rect.top)*devicePixelRatio;
+  let best=-1,bestDist=Infinity;
+  mapDots.forEach((d,i)=>{const dx=d.x*mapC.width-x,dy=d.y*mapC.height-y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<bestDist&&dist<18*devicePixelRatio){bestDist=dist;best=i;}});
+  selectedIdx=best;setSelected(best>=0?mapDots[best]:null);drawMap();
+});
+document.getElementById("btnMapRandom").addEventListener("click",seedMap);
+document.getElementById("btnMapSpectate").addEventListener("click",()=>alert("Demo spectate"));
+document.getElementById("btnMapTP").addEventListener("click",()=>alert("Demo teleport"));
+document.getElementById("btnMapFreeze").addEventListener("click",()=>alert("Demo freeze"));
+document.getElementById("btnMapFollow").addEventListener("click",()=>alert("Demo follow"));
+document.getElementById("btnAddStream").addEventListener("click",()=>alert("Demo add stream"));
+document.getElementById("btnLayout").addEventListener("click",()=>alert("Demo change layout"));
+
+// ===== INIT =====
+renderPlayers();renderBans();renderRules();renderAdmins();renderLogs();
+window.addEventListener("resize",()=>{drawAnalytics();fitMap();drawMap();});
+drawAnalytics();fitMap();seedMap();
+</script>
+</body>
+</html>
